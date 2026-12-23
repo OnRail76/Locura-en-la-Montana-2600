@@ -1,0 +1,23 @@
+; Generado por tools/gen_gfx.py
+H_A = 0
+H_D = 1
+H_CL = 2
+H_CJ = 3
+H_RA = 4
+H_RB = 5
+H_RJ = 6
+H_UA = 7
+H_UB = 8
+H_X = 9
+T_NADA = 0
+T_CAN = 1
+T_CANT = 2
+T_CAT = 3
+T_OJOS = 4
+T_OJO = 5
+T_GARG = 6
+T_ROCA = 7
+T_CALA = 8
+T_FEM = 9
+T_BOOM = 10
+T_BOOM2 = 11

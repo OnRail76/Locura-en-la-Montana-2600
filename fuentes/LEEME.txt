@@ -1,0 +1,61 @@
+LOCURA EN LA MONTANA - Atari 2600, NTSC, 16 KB (F6), 1 jugador, joystick
+Segun el GDD Rev 1.0. Con Michi, que no estaba invitado. Version 1.0.
+
+FIRE empieza. SELECT cambia entre Normal y Experto. RESET, partida nueva. COLOR / B-N, alto contraste.
+4 vidas, y otra cada 10.000 puntos.
+
+COMO JUGAR
+  FASE 1  El ascenso     Trepa con la palanca. Los salientes solo se pasan por los huecos,
+                         o con ARRIBA + FIRE: un salto corto que cansa.
+                         FIRE sin trepar es agarre firme: el femur rebota (y cuesta resistencia).
+                         Las calaveras matan siempre. Unas piedrecitas avisan de donde caera lo siguiente.
+                         La barra es la resistencia.
+  FASE 2  La emboscada   Izquierda / derecha apunta, FIRE dispara, abajo se agacha (sin disparar).
+                         Vienen por los dos lados. Agachate con las lanzas. Barra: los que faltan de la oleada.
+  FASE 3  El puente      FIRE salta los huecos (con unos cuadros de margen antes y despues), izquierda / derecha regulan. Los de arriba tiran femures
+                         sobre donde estas al soltarlos: muevete. Barra: distancia.
+  FASE 4  Montana loca   Ponte bajo el ojo abierto y dispara; sal de ahi antes del rayo.
+                         4 impactos por ojo. Luego la boca: 6 a la garganta cuando se abre.
+                         Abajo te agacha: las rocas altas pasan por encima. Barra: lo que le queda.
+
+MICHI (el GDD no lo menciona)
+  Fase 1: "VAS SOLO". Si te quedas quieto segundo y medio, algo asoma de la mochila.
+  Fase 2: "O ESO CREES". Al abrirse la cueva salta de la mochila y se mete dentro; tu vas detras.
+  Fase 3: "SE HA COLADO". En la mochila otra vez. Maulla justo antes de que tiren un femur.
+  Fase 4: "MIAU MIAU". Se esconde mientras hay rayo.
+
+PUNTOS (bucle 1; x1,5 por bucle en las fases 1-3 y x2 en la 4, hasta el bucle 4)
+  Pantalla de la pared 250, +500 sin dano   Canibal 100, a quemarropa 200
+  Hueco 150, puente 300   Ojo 1.000   Boca 2.500
+
+CAMBIOS SOBRE EL GDD, Y POR QUE
+  16 KB F6       El GDD pide 8 KB F8. Las cuatro fases y la escena de Michi se pasan unos 1.000 bytes de
+                 los 8 KB. F6 es tambien un formato estandar de Atari. Para volver a 8 KB hay que
+                 quitar cosas.
+  Dos canibales  Solo hay un sprite para ellos por fila. Uno espera (y lanza) desde el saliente y otro
+                 corre por el suelo: se ven dos a la vez sin parpadeo.
+  Oleadas        La siguiente empieza al caer el ultimo de la anterior, no por tiempo.
+  Mascaras       Los canibales llevan mascara de calavera.
+  Disparo        Agachado no se dispara; si no, bastaria con no levantarse.
+  Montana        Un impacto la aturde 2/3 de segundo, y cada dos cierra el ojo o la boca.
+  Rayo           Verde azulado, como en la caratula. Lo pinta siempre el misil 1, porque el misil 0 es tu cartucho.
+  Colores        En vez de cambiar toda la roca a la vez, cambia por franjas de 32 o 64 lineas.
+  PAL            Solo NTSC.
+
+FUENTES
+  montana.asm           memoria, constantes y saltos entre bancos
+  bank0.asm             pantallas de texto y sonido
+  bank1.asm             kernel de zonas, puente, lava, panel, inicio de fase y puntos
+  bank2.asm             logica de las pantallas y de las cuatro fases
+  tools/gen_gfx.py      sprites, escenarios, cara de la montana y tablas (dibujados en ASCII)
+  tools/gen_text.py     letras, frases y dibujos de 48 pixeles
+  Los demas .asm        los generan los anteriores (text48.asm y texto1.asm, no)
+  Compilar:             DASM=/ruta/dasm ./build.sh   (o copiar la carpeta dentro del banco)
+
+PRUEBAS (desde fuentes/, tras compilar, con STELLA=/ruta/stella_libretro.so)
+  tools/reglas.py             28 reglas sueltas del juego
+  tools/estres.py 1 40000     262 lineas con mandos al azar
+  tools/partida.py 0 1 1      partida entera con el jugador que ensaya: bucle (0-3), vueltas, semilla
+  tools/humano.py 0 6 1       vidas y segundos por fase con el jugador torpe: bucle, vueltas, semilla
+  tools/capturas.py carpeta   capturas de cada pantalla
+  tools/paginas.py            saltos y tablas que cruzan pagina
